@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 
+import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
   ClerkProvider,
@@ -42,6 +43,7 @@ export default function RootLayout({
       >
         <ClerkProvider appearance={{theme: dark}}>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+            <ConvexClientProvider>
             <header>
             {/* When a user is signed out this section will be visible */}
             <SignedOut>
@@ -55,7 +57,8 @@ export default function RootLayout({
               <UserButton />
             </SignedIn>
             </header>
-            {children}
+              {children}
+            </ConvexClientProvider>
           </ThemeProvider>
         </ClerkProvider>
       </body>
