@@ -1,6 +1,16 @@
-import { clerkMiddleware } from '@clerk/nextjs/server';
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-export default clerkMiddleware();
+// createRouteMatcher is a function that will return true if the request matches the given route pattern
+const isPublicRoute = createRouteMatcher([
+  "/api/ingest(.*)",
+]);
+
+// clerkMiddleware is a function that will protect the route
+export default clerkMiddleware(async (auth, req) => {
+  if (!isPublicRoute(req)) {
+    await auth.protect();
+  }
+});
 
 export const config = {
   matcher: [
