@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
 // createRouteMatcher is a function that will return true if the request matches the given route pattern
 const isPublicRoute = createRouteMatcher([
-  "/api/ingest(.*)",
+  "/api/inngest(.*)",
 ]);
 
 // clerkMiddleware is a function that will protect the route
