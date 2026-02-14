@@ -1,5 +1,3 @@
-"use client";
-
 import ProjectIdLayout from "@/features/projects/components/project-id-layout";
 import { Id } from "../../../../convex/_generated/dataModel";
 

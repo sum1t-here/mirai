@@ -1,3 +1,5 @@
+"use client";
+
 import { Id } from "../../../../convex/_generated/dataModel";
 import { Navbar } from "./navbar";
 import { Allotment } from "allotment";
