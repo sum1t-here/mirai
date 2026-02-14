@@ -1,6 +1,6 @@
 "use client";
 
-import {ClerkProvider, useAuth, UserButton} from "@clerk/nextjs";
+import {ClerkProvider, useAuth} from "@clerk/nextjs";
 import {Authenticated, AuthLoading, ConvexReactClient, Unauthenticated} from "convex/react";
 import {ConvexProviderWithClerk} from "convex/react-clerk";
 import { ThemeProvider } from "next-themes";
@@ -17,7 +17,6 @@ export const Providers = ({children}: {children: React.ReactNode}) => {
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
                     {/* only show children if user is authenticated */}
                     <Authenticated>
-                        <UserButton />
                         {children}
                     </Authenticated>
                     {/* show sign in button if user is not authenticated */}

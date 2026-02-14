@@ -43,7 +43,9 @@ const ContinueCard = ({
                     <div className="flex items-center gap-2">
                         {getProjectIcon(data)}
                         <span className="text-sm text-foreground/60 font-medium hover:text-foreground py-1 flex items-center justify-between w-full group">
+                        <Link href={`/projects/${data._id}`}>
                             {data.name}
+                        </Link>
                         </span>
                     </div>
 
@@ -63,7 +65,7 @@ const ProjectItem = ({
     data: Doc<'projects'>;
 }) => {
     return (
-        <Link href={`/project/${data._id}`} className="text-sm text-foreground/60 font-medium hover:text-foreground py-1 flex items-center justify-between w-full group">
+        <Link href={`/projects/${data._id}`} className="text-sm text-foreground/60 font-medium hover:text-foreground py-1 flex items-center justify-between w-full group">
             <div className="flex items-center gap-2 transition-colors group-hover:text-foreground">
                 {getProjectIcon(data)}
                 <span className="truncate max-w-[240px]">
